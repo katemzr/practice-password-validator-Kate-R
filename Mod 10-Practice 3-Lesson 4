@@ -1,0 +1,24 @@
+const input = require('readline-sync');
+
+let userPassword = input.question("What is your password?"); //I need to ask the user to input a password.
+
+function passwordVerification(pass) {  //I need a function that will verify three requirements.
+    if (pass.length < 8) {  //Password must be at least 8 characters long.
+        return false;
+    }
+    if (!/[A-Z]/.test(pass)) { //Password must have at least one uppercase letter.
+        return false;
+    }
+    if(!/[0-9]/.test(pass)){ //Password must have at least one number.
+        return false;
+    } 
+    return true;
+  
+}
+let isPasswordGood = passwordVerification(userPassword)
+while (isPasswordGood === false) {
+  console.log("Invalid password. Please try again.")
+  userPassword = input.question("What is your password?");
+}
+console.log("Valid password. Welcome, user!")
+
